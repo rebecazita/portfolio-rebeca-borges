@@ -2,7 +2,7 @@
 
 Portfólio pessoal (currículo online) desenvolvido como atividade prática da disciplina **Fundamentos da Programação Web**, do curso de Engenharia de Software da UNINTER.
 
-🔗 **Site publicado:** https://github.com/rebecazita/portfolio-rebeca-borges
+🔗 **Site publicado:** https://rebecazita.github.io/portfolio-rebeca-borges/
 
 ## Sobre o projeto
 
@@ -38,9 +38,15 @@ Site de página única (*single page*) com navegação por âncoras, feito apena
 
 ```
 portfolio-rebeca-borges/
-├── index.html   # estrutura e conteúdo das 4 seções
-├── style.css    # estilos, temas e responsividade
-├── script.js    # menu, tema, validação do formulário e modal
+├── html/
+|   ├── index.html    # estrutura e conteúdo das 4 seções
+|
+├── css/   
+|   ├── style.css     # estilos, temas e responsividade
+|
+├── js/   
+|   ├── script.js     # menu, tema, validação do formulário e modal
+|
 └── README.md    # documentação do projeto
 ```
 

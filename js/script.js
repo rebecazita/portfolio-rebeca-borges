@@ -38,28 +38,56 @@ botaoMenu.addEventListener('click', function () {
   alternarMenu(!menu.classList.contains('aberto'));
 });
 
-// Fecha o menu depois de escolher uma seção
+// Fecha o menu depois de escolher uma tela
 menu.querySelectorAll('a').forEach(function (link) {
   link.addEventListener('click', function () { alternarMenu(false); });
 });
 
 
-// ---------- 3. DESTAQUE DO LINK DA SEÇÃO VISÍVEL ----------
-var links = document.querySelectorAll('.menu a');
-var secoes = document.querySelectorAll('main section');
+// ---------- 3. NAVEGAÇÃO ENTRE TELAS (sem rolagem) ----------
+// Cada <section class="tela"> funciona como uma "página": só uma fica visível por vez.
+var principal = document.getElementById('principal');
+var telas = document.querySelectorAll('.tela');
+var linksMenu = document.querySelectorAll('.menu a');
 
-// IntersectionObserver avisa quando uma seção entra na área central da tela
-var observador = new IntersectionObserver(function (entradas) {
-  entradas.forEach(function (entrada) {
-    if (entrada.isIntersecting) {
-      links.forEach(function (link) {
-        link.classList.toggle('ativo', link.getAttribute('href') === '#' + entrada.target.id);
-      });
+// Mostra a tela cujo id foi informado e esconde as demais
+function mostrarTela(id, moverFoco) {
+  var existe = Array.prototype.some.call(telas, function (tela) { return tela.id === id; });
+  if (!existe) { id = 'sobre'; }            // se o endereço não for de uma tela, volta para o início
+
+  telas.forEach(function (tela) {
+    tela.hidden = (tela.id !== id);         // esconde todas, menos a escolhida
+  });
+
+  // Destaca no menu o link da tela atual
+  linksMenu.forEach(function (link) {
+    link.classList.toggle('ativo', link.getAttribute('href') === '#' + id);
+    if (link.getAttribute('href') === '#' + id) {
+      link.setAttribute('aria-current', 'page');
+    } else {
+      link.removeAttribute('aria-current');
     }
   });
-}, { rootMargin: '-45% 0px -50% 0px' });
 
-secoes.forEach(function (secao) { observador.observe(secao); });
+  principal.scrollTop = 0;                  // começa sempre do topo da tela
+
+  // Acessibilidade: leva o foco ao título da nova tela (para leitores de tela)
+  if (moverFoco) {
+    var titulo = document.getElementById(id).querySelector('h1, h2');
+    if (titulo) {
+      titulo.setAttribute('tabindex', '-1');
+      titulo.focus({ preventScroll: true });
+    }
+  }
+}
+
+// Quando o link do menu muda o endereço (#formacao, #contato...), trocamos a tela
+window.addEventListener('hashchange', function () {
+  mostrarTela(window.location.hash.replace('#', ''), true);
+});
+
+// Ao abrir o site, mostra a tela indicada no endereço (ou a inicial)
+mostrarTela(window.location.hash.replace('#', ''), false);
 
 
 // ---------- 4. FORMULÁRIO DE CONTATO ----------

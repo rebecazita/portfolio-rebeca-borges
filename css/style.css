@@ -1,0 +1,381 @@
+/* =========================================================
+   Portfólio de Rebeca Briolli Borges
+   CSS3 puro (sem frameworks)
+
+   Ideia do layout: a página ocupa exatamente a altura da tela
+   (sem rolagem). Cada item do menu mostra uma "tela" diferente.
+   ========================================================= */
+
+/* ---------- 1. Variáveis de cor (tema claro é o padrão) ---------- */
+:root {
+  --fundo: #f6f4ef;
+  --fundo-cartao: #ffffff;
+  --texto: #1d1c22;
+  --texto-suave: #5b5966;
+  --destaque: #0f766e;
+  --destaque-forte: #0b5a54;
+  --borda: #dcd8cf;
+  --erro: #b42318;
+  --marca-fundo: #fde68a;     /* realce dos campos [PREENCHER] */
+  --marca-texto: #5c3d00;
+  --sombra: 0 6px 20px rgba(29, 28, 34, 0.08);
+
+  --altura-topo: clamp(54px, 8vh, 70px);
+  /* Tamanho base do texto: cresce/diminui com a ALTURA da tela, para o conteúdo sempre caber */
+  --fonte: clamp(13px, 2.05vh, 18px);
+  --largura-max: 1500px;       /* área útil maior que a versão anterior */
+}
+
+/* Tema escuro: o JavaScript troca o atributo data-theme na tag <html> */
+:root[data-theme="escuro"] {
+  --fundo: #101318;
+  --fundo-cartao: #181c23;
+  --texto: #ece9e2;
+  --texto-suave: #a7a5ae;
+  --destaque: #5eead4;
+  --destaque-forte: #99f6e4;
+  --borda: #2b313b;
+  --erro: #fda29b;
+  --marca-fundo: #5c4a05;
+  --marca-texto: #fde68a;
+  --sombra: 0 6px 20px rgba(0, 0, 0, 0.4);
+}
+
+/* ---------- 2. Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  display: flex;
+  flex-direction: column;          /* topo + conteúdo + rodapé empilhados */
+  height: 100vh;
+  height: 100dvh;                  /* altura real da tela, inclusive em celulares */
+  overflow: hidden;                /* sem rolagem da página */
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: var(--fonte);
+  line-height: 1.5;
+  color: var(--texto);
+  background: var(--fundo);
+  transition: background 0.3s, color 0.3s;
+}
+
+h1, h2, h3 { line-height: 1.2; margin: 0 0 0.5em; }
+p { margin: 0 0 0.8em; }
+a { color: var(--destaque); }
+a:hover { color: var(--destaque-forte); }
+ul, ol { margin: 0; padding: 0; }
+
+/* Foco visível para quem navega pelo teclado */
+:focus-visible { outline: 3px solid var(--destaque); outline-offset: 3px; border-radius: 4px; }
+
+/* Realce amarelo dos textos que ainda precisam ser preenchidos.
+   Quando você trocar o texto, apague a tag <mark class="preencher"> inteira. */
+mark.preencher {
+  background: var(--marca-fundo);
+  color: var(--marca-texto);
+  padding: 0 0.25em;
+  border-radius: 3px;
+}
+
+/* ---------- 3. Texto justificado, espaçamento 1,5 e recuo na primeira linha ---------- */
+.texto p,
+.linha-tempo p,
+.introducao,
+.cartao--projeto p {
+  text-align: justify;             /* texto justificado */
+  line-height: 1.5;                /* espaçamento entre linhas de 1,5 */
+  hyphens: auto;                   /* separa palavras longas no fim da linha (melhora a justificação) */
+}
+.texto p,
+.cartao--projeto p,
+.introducao {
+  text-indent: 2em;                /* recuo da primeira linha de cada parágrafo */
+}
+
+/* ---------- 4. Cabeçalho e menu ---------- */
+.topo {
+  position: relative;              /* serve de referência para o menu do celular */
+  flex: none;
+  height: var(--altura-topo);
+  z-index: 50;
+  background: var(--fundo);
+  border-bottom: 1px solid var(--borda);
+}
+
+.topo__conteudo {
+  max-width: var(--largura-max);
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 4vw, 56px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.marca { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--texto); font-weight: 600; }
+.marca__simbolo {
+  font-family: "Consolas", "Courier New", monospace;
+  background: var(--destaque);
+  color: var(--fundo);
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+.menu { display: flex; align-items: center; gap: 22px; }
+.menu ul { display: flex; gap: 6px; list-style: none; }
+.menu a {
+  display: block;
+  padding: 8px 14px;
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--texto);
+  font-weight: 500;
+}
+.menu a:hover { background: var(--borda); }
+.menu a.ativo { color: var(--destaque); box-shadow: inset 0 -2px 0 var(--destaque); border-radius: 8px 8px 0 0; }
+
+.botao-tema {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--texto);
+  background: transparent;
+  border: 1px solid var(--borda);
+  padding: 7px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.botao-tema:hover { border-color: var(--destaque); }
+/* Ícone feito só com CSS: círculo que vira meia-lua */
+.botao-tema__icone {
+  width: 14px; height: 14px; border-radius: 50%;
+  background: var(--destaque);
+  box-shadow: inset 4px -3px 0 0 var(--fundo);
+}
+
+/* Botão hambúrguer (escondido no computador) */
+.botao-menu {
+  display: none;
+  width: 44px; height: 44px;
+  background: transparent;
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  cursor: pointer;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+}
+.botao-menu span { display: block; width: 20px; height: 2px; background: var(--texto); transition: transform 0.2s, opacity 0.2s; }
+.botao-menu[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.botao-menu[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.botao-menu[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ---------- 5. Área das telas ---------- */
+.principal {
+  flex: 1;                         /* ocupa todo o espaço entre o topo e o rodapé */
+  min-height: 0;
+  display: flex;
+  overflow-y: auto;                /* só rola se a tela for pequena demais (ex.: celular) */
+}
+
+.tela {
+  width: 100%;
+  margin-block: auto;              /* centraliza a tela na vertical */
+  padding: 0.8em 0;
+  animation: entrada 0.35s ease;
+}
+.tela[hidden] { display: none; }   /* garante que as telas não ativas fiquem escondidas */
+
+@keyframes entrada {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.container {
+  max-width: var(--largura-max);
+  margin: 0 auto;
+  padding: 0 clamp(20px, 4vw, 56px);
+}
+
+.sobretitulo {
+  color: var(--destaque);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 0.8em;
+  margin-bottom: 0.2em;
+}
+h1 { font-size: clamp(1.8rem, 5.2vh, 3rem); letter-spacing: -0.02em; margin-bottom: 0.15em; }
+.subtitulo { font-size: 1.15em; color: var(--texto-suave); margin-bottom: 1.1em; }
+
+.titulo-secao { font-size: 2em; position: relative; padding-bottom: 0.4em; margin-bottom: 0.8em; }
+.titulo-secao::after { content: ""; position: absolute; left: 0; bottom: 0; width: 56px; height: 4px; border-radius: 4px; background: var(--destaque); }
+.introducao { color: var(--texto-suave); max-width: 62ch; margin-bottom: 1.2em; }
+
+/* ---------- 6. Cartões e etiquetas ---------- */
+.cartao {
+  background: var(--fundo-cartao);
+  border: 1px solid var(--borda);
+  border-radius: 16px;
+  padding: 1.1em 1.4em;
+  box-shadow: var(--sombra);
+}
+.cartao h3 {
+  font-size: 0.8em;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--texto-suave);
+  margin-bottom: 0.5em;
+}
+
+.chips { list-style: none; display: flex; flex-wrap: wrap; gap: 0.35em; }
+.chips li {
+  font-size: 0.82em;
+  padding: 0.1em 0.75em;
+  border-radius: 999px;
+  border: 1px solid var(--borda);
+  background: var(--fundo);
+}
+
+/* ---------- 7. Tela "Sobre mim" ---------- */
+.sobre__grade { display: grid; grid-template-columns: 1.35fr 1fr; gap: 2.4em; align-items: start; }
+.texto p:last-child { margin-bottom: 0; }
+.grupos { display: grid; grid-template-columns: 1fr 1fr; gap: 1em 1.6em; }
+
+/* ---------- 8. Tela "Formação" ---------- */
+.formacao__grade { display: grid; grid-template-columns: 1.4fr 1fr; gap: 2.4em; align-items: start; }
+
+.linha-tempo { list-style: none; border-left: 3px solid var(--borda); margin-left: 8px; }
+.linha-tempo li { position: relative; padding: 0 0 1.4em 1.8em; }
+.linha-tempo li:last-child { padding-bottom: 0; }
+.linha-tempo li::before {
+  content: ""; position: absolute; left: -9px; top: 0.3em;
+  width: 15px; height: 15px; border-radius: 50%;
+  background: var(--destaque); border: 3px solid var(--fundo);
+}
+.linha-tempo__periodo { font-size: 0.85em; font-weight: 600; color: var(--destaque); }
+.linha-tempo h3 {
+  margin: 0.1em 0 0.2em; font-size: 1.25em;
+  text-transform: none; letter-spacing: 0; color: var(--texto);
+}
+.linha-tempo p { color: var(--texto-suave); margin: 0; }
+
+.idiomas { list-style: none; display: grid; gap: 0.5em; }
+.idiomas li { padding-left: 1.2em; position: relative; }
+.idiomas li::before { content: "▸"; position: absolute; left: 0; color: var(--destaque); }
+
+/* ---------- 9. Tela "Portfólio" ---------- */
+.cartoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5em; }
+.cartao--projeto { display: flex; flex-direction: column; transition: transform 0.2s, border-color 0.2s; }
+.cartao--projeto:hover { transform: translateY(-4px); border-color: var(--destaque); }
+.cartao--projeto h3 {
+  font-size: 1.2em; text-transform: none; letter-spacing: 0; color: var(--texto);
+}
+.cartao--projeto p { color: var(--texto-suave); flex: 1; }
+.link-externo { font-weight: 600; text-decoration: none; }
+.link-externo:hover { text-decoration: underline; }
+
+/* ---------- 10. Tela "Contato" ---------- */
+.contato__grade { display: grid; grid-template-columns: 1fr 1.2fr; gap: 3em; align-items: center; }
+.redes { list-style: none; display: flex; flex-wrap: wrap; gap: 1.4em; margin-top: 1em; }
+
+.formulario { display: grid; gap: 0.7em; }
+.campo label { display: block; font-weight: 600; margin-bottom: 0.25em; }
+.campo input, .campo textarea {
+  width: 100%;
+  font: inherit;
+  color: var(--texto);
+  background: var(--fundo-cartao);
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  padding: 0.6em 0.9em;
+}
+.campo textarea { resize: none; }
+.campo input:focus, .campo textarea:focus { outline: none; border-color: var(--destaque); box-shadow: 0 0 0 3px color-mix(in srgb, var(--destaque) 25%, transparent); }
+.campo.invalido input, .campo.invalido textarea { border-color: var(--erro); }
+.erro { color: var(--erro); font-size: 0.85em; margin: 0.2em 0 0; min-height: 1.3em; }
+
+.botao {
+  font: inherit; font-weight: 600;
+  color: var(--fundo);
+  background: var(--destaque);
+  border: none;
+  border-radius: 10px;
+  padding: 0.7em 1.6em;
+  cursor: pointer;
+  justify-self: start;
+  transition: background 0.2s, transform 0.1s;
+}
+.botao:hover { background: var(--destaque-forte); }
+.botao:active { transform: scale(0.98); }
+
+/* ---------- 11. Rodapé ---------- */
+.rodape {
+  flex: none;
+  padding: 0.6em 20px;
+  border-top: 1px solid var(--borda);
+  color: var(--texto-suave);
+  font-size: 0.8em;
+  text-align: center;
+}
+.rodape p { margin: 0; }
+
+/* ---------- 12. Modal de confirmação ---------- */
+.modal {
+  position: fixed; inset: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.55);
+}
+.modal[hidden] { display: none; }
+.modal__caixa {
+  max-width: 420px; width: 100%;
+  background: var(--fundo-cartao);
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: var(--sombra);
+  text-align: center;
+}
+.modal__caixa h2 { font-size: 1.4em; color: var(--destaque); }
+.modal__caixa .botao { justify-self: center; }
+
+/* ---------- 13. Responsivo (tablets e celulares) ---------- */
+@media (max-width: 900px) {
+  .botao-menu { display: flex; }
+
+  /* No celular o menu vira uma gaveta que abre/fecha pelo botão */
+  .menu {
+    position: absolute;
+    top: 100%; left: 0; right: 0;
+    flex-direction: column; align-items: stretch;
+    gap: 12px;
+    padding: 16px 20px 20px;
+    background: var(--fundo);
+    border-bottom: 1px solid var(--borda);
+    display: none;
+  }
+  .menu.aberto { display: flex; }
+  .menu ul { flex-direction: column; }
+  .menu a.ativo { box-shadow: none; background: var(--borda); border-radius: 8px; }
+  .botao-tema { justify-content: center; }
+
+  /* Em telas pequenas, as colunas viram uma só e a tela pode rolar se for preciso */
+  .sobre__grade, .formacao__grade, .contato__grade { grid-template-columns: 1fr; gap: 1.4em; }
+  .grupos { grid-template-columns: 1fr 1fr; }
+  .tela { padding: 1.2em 0; }
+}
+
+@media (max-width: 520px) {
+  .grupos { grid-template-columns: 1fr; }
+}
+
+/* Respeita quem prefere menos animação */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
