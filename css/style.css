@@ -283,9 +283,15 @@ h1 { font-size: clamp(1.8rem, 5.2vh, 3rem); letter-spacing: -0.02em; margin-bott
 
 /* ---------- 10. Tela "Contato" ---------- */
 .contato__grade { display: grid; grid-template-columns: 1fr 1.2fr; gap: 3em; align-items: center; }
-.redes { list-style: none; display: flex; flex-wrap: wrap; gap: 1.4em; margin-top: 1em; }
 
-.formulario { display: grid; gap: 0.7em; }
+/* Uma coluna só: texto em cima e formulário embaixo, centralizados */
+.contato__grade { display: grid; grid-template-columns: 1fr; gap: 0.6em; max-width: 760px; margin: 0 auto; }
+.redes { list-style: none; display: flex; flex-wrap: wrap; gap: 1.4em; margin-top: 0; }
+
+/* Formulário dentro do cartão: Nome e E-mail lado a lado, Mensagem e botão em linha inteira */
+.formulario { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4em 1.2em; }
+.campo--largo, .formulario .botao { grid-column: 1 / -1; }
+
 .campo label { display: block; font-weight: 600; margin-bottom: 0.25em; }
 .campo input, .campo textarea {
   width: 100%;
@@ -366,7 +372,8 @@ h1 { font-size: clamp(1.8rem, 5.2vh, 3rem); letter-spacing: -0.02em; margin-bott
   .botao-tema { justify-content: center; }
 
   /* Em telas pequenas, as colunas viram uma só e a tela pode rolar se for preciso */
-  .sobre__grade, .formacao__grade, .contato__grade { grid-template-columns: 1fr; gap: 1.4em; }
+.sobre__grade, .formacao__grade { grid-template-columns: 1fr; gap: 1.4em; }
+.formulario { grid-template-columns: 1fr; }   /* no celular, Nome e E-mail ficam um embaixo do outro */
   .grupos { grid-template-columns: 1fr 1fr; }
   .tela { padding: 1.2em 0; }
 }
