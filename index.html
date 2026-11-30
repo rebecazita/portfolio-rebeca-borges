@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<!-- Doctype HTML5 e idioma da página (importante para acessibilidade e SEO) -->
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <!-- Faz o layout se adaptar a celulares e tablets -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rebeca Briolli Borges | Portfólio</title>
+  <meta name="description" content="Portfólio online de Rebeca Briolli Borges, estudante de Engenharia de Software e desenvolvedora.">
+
+  <!-- Aplica o tema salvo ANTES de a página aparecer, para não "piscar" claro/escuro -->
+  <script>
+    try {
+      var temaSalvo = localStorage.getItem('tema');
+      var preferencia = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro';
+      document.documentElement.setAttribute('data-theme', temaSalvo || preferencia);
+    } catch (e) {
+      document.documentElement.setAttribute('data-theme', 'claro');
+    }
+  </script>
+
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <!-- ===================== CABEÇALHO + MENU (fixo, visível em toda a página) ===================== -->
+  <header class="topo">
+    <div class="topo__conteudo">
+      <a class="marca" href="#sobre" aria-label="Rebeca Borges, ir para o início">
+        <span class="marca__simbolo">&lt;RB/&gt;</span>
+        <span class="marca__nome">Rebeca Borges</span>
+      </a>
+
+      <!-- Botão "hambúrguer": só aparece no celular (controlado pelo JavaScript) -->
+      <button class="botao-menu" id="botao-menu" type="button"
+              aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <!-- Menu de navegação por âncoras: cada link leva à seção com o mesmo id -->
+      <nav class="menu" id="menu" aria-label="Menu principal">
+        <ul>
+          <li><a href="#sobre">Sobre mim</a></li>
+          <li><a href="#formacao">Formação</a></li>
+          <li><a href="#portfolio">Portfólio</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+        <!-- Alternância de tema claro/escuro -->
+        <button class="botao-tema" id="botao-tema" type="button" aria-pressed="false">
+          <span class="botao-tema__icone" aria-hidden="true"></span>
+          <span class="rotulo">Tema escuro</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+  <main>
+
+    <!-- ===================== SEÇÃO 1: SOBRE MIM ===================== -->
+    <section id="sobre" class="secao secao--hero">
+      <div class="container">
+        <p class="sobretitulo">Olá, eu sou a</p>
+        <h1>Rebeca Briolli Borges</h1>
+        <p class="subtitulo">
+          Estudante de Engenharia de Software e desenvolvedora de sistemas.
+        </p>
+        <div class="sobre__grade">
+          <div>
+            <h2 class="titulo-secao">Sobre mim</h2>
+            <p>
+              Sou estudante de Engenharia de Software na UNINTER e atuo
+              no desenvolvimento de sistemas na Fundação Saúde do Estado
+              do Rio de Janeiro (FSERJ), onde participo de projetos
+              voltados à modernização e evolução de soluções tecnológicas
+              para o HEMORIO.
+            </p>
+            <p>
+              Atualmente, trabalho no desenvolvimento e atualização de
+              diferentes projetos, incluindo a nova versão do sistema
+              institucional do HEMORIO, o Portal do Doador e a Intranet.
+              Essas experiências envolvem análise de sistemas,
+              desenvolvimento de interfaces, integração com serviços
+              existentes e manutenção de aplicações.
+            </p>
+            <p>
+              Minha trajetória na área começou como jovem aprendiz,
+              experiência em que participei de diferentes etapas do
+              desenvolvimento de software, desde o levantamento e a
+              modelagem de requisitos até a implementação de um sistema
+              de gestão de colaboradores para o setor de Recursos Humanos.
+              O projeto posteriormente evoluiu para atender às necessidades
+              gerais do grupo de empresas.
+            </p>
+            <p>
+              Tenho contato com diferentes linguagens e tecnologias,
+              incluindo HTML, CSS, JavaScript, ASP, Python, Java e C#,
+              além de bancos de dados relacionais, Git, GitHub, DevOps,
+              Docker e máquinas virtuais. Também exploro ferramentas
+              de modelagem e prototipação, como Blender, Figma e Excalidraw.
+            </p>
+            <p>
+              Gosto de transformar necessidades reais em soluções
+              tecnológicas funcionais, organizadas e confiáveis.
+              Busco constantemente ampliar meus conhecimentos,
+              desenvolver meu raciocínio técnico e evoluir como
+              profissional da área de tecnologia.
+            </p>
+          </div>
+          <aside class="cartao">
+            <h3>Hobbies</h3>
+            <ul class="chips">
+              <li>Leitura</li>
+              <li>Violino e piano</li>
+              <li>Estudo de idiomas</li>
+              <li>Aprendizado contínuo</li>
+            </ul>
+            <h3>Linguagens</h3>
+            <ul class="chips">
+              <li>JavaScript</li>
+              <li>Python</li>
+              <li>Java</li>
+              <li>C#</li>
+              <li>SQL</li>
+            </ul>
+            <h3>Desenvolvimento Web</h3>
+            <ul class="chips">
+              <li>HTML</li>
+              <li>CSS</li>
+              <li>Node</li>
+              <li>Tailwind CSS</li>
+              <li>React</li>
+              <li>Angular</li>
+              <li>Vite</li>
+              <li>ASP / ASP.NET</li>
+              <li>FastAPI</li>
+            </ul>
+            <h3>Banco de Dados</h3>
+            <ul class="chips">
+              <li>SQL Server</li>
+              <li>Bancos relacionais</li>
+            </ul>
+            <h3>Ferramentas e Infraestrutura</h3>
+            <ul class="chips">
+              <li>Git</li>
+              <li>GitHub</li>
+              <li>Docker</li>
+              <li>DevOps</li>
+              <li>IIS</li>
+              <li>Máquinas virtuais</li>
+              <li>Eclipse IDE</li>
+              <li>Visual Studio Code</li>
+            </ul>
+            <h3>Design e Modelagem</h3>
+            <ul class="chips">
+              <li>Figma</li>
+              <li>Blender</li>
+              <li>Excalidraw</li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ===================== SEÇÃO 2: FORMAÇÃO ===================== -->
+    <section id="formacao" class="secao">
+      <div class="container">
+        <h2 class="titulo-secao">Formação</h2>
+        <ol class="linha-tempo">
+          <li>
+            <span class="linha-tempo__periodo">Em andamento</span>
+            <h3>Engenharia de Software</h3>
+            <p>Centro Universitário Internacional UNINTER, graduação.</p>
+          </li>
+          <li>
+            <span class="linha-tempo__periodo">Em andamento</span>
+            <h3>Ciências da Computação</h3>
+            <p>São Francisco de Assis, graduação.</p>
+          </li>
+        </ol>
+        <h3 class="subtitulo-secao">Idiomas</h3>
+        <ul class="idiomas">
+          <li><strong>Português:</strong> nativo</li>
+          <li><strong>Inglês:</strong> intermediário </li>
+          <li><strong>Inglês:</strong> italiano </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================== SEÇÃO 3: PORTFÓLIO ===================== -->
+    <section id="portfolio" class="secao">
+      <div class="container">
+        <h2 class="titulo-secao">Portfólio</h2>
+        <p class="introducao">Alguns trabalhos que desenvolvi. Clique nos links para ver o código ou o resultado.</p>
+        <div class="cartoes">
+          <!-- Cada cartão é um trabalho. -->
+          <article class="cartao cartao--projeto">
+            <h3>Este portfólio</h3>
+            <p>Site pessoal feito com HTML5, CSS3 e JavaScript puros, com menu responsivo, tema claro/escuro e formulário validado.</p>
+            <a class="link-externo" href="https://github.com/rebecazita/portfolio-rebeca-borges" target="_blank" rel="noopener">
+              Ver código no GitHub
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SEÇÃO 4: CONTATO ===================== -->
+    <section id="contato" class="secao">
+      <div class="container container--estreito">
+        <h2 class="titulo-secao">Contato</h2>
+        <p class="introducao">Vamos conversar? Preencha o formulário abaixo.</p>
+        <!-- "novalidate" desliga a validação do navegador: quem valida é o nosso JavaScript -->
+        <form id="formulario-contato" class="formulario" novalidate>
+          <div class="campo">
+            <label for="nome">Nome</label>
+            <input type="text" id="nome" name="nome" autocomplete="name" placeholder="Seu nome completo">
+            <p class="erro" id="erro-nome" role="alert"></p>
+          </div>
+          <div class="campo">
+            <label for="email">E-mail</label>
+            <input type="email" id="email" name="email" autocomplete="email" placeholder="usuario@dominio.com">
+            <p class="erro" id="erro-email" role="alert"></p>
+          </div>
+          <div class="campo">
+            <label for="mensagem">Mensagem</label>
+            <textarea id="mensagem" name="mensagem" rows="5" placeholder="Escreva sua mensagem"></textarea>
+            <p class="erro" id="erro-mensagem" role="alert"></p>
+          </div>
+          <button type="submit" class="botao">Enviar mensagem</button>
+        </form>
+        <ul class="redes">
+          <li><a href="https://github.com/rebecazita" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/rebeca-briolli-borges-93a1132b7/" target="_blank" rel="noopener">LinkedIn</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>&copy; <span id="ano">2026</span> Rebeca Briolli Borges. Feito com HTML, CSS e JavaScript.</p>
+    <a href="#sobre">Voltar ao topo</a>
+  </footer>
+
+  <!-- ===================== JANELA (MODAL) DE CONFIRMAÇÃO DO ENVIO ===================== -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal__caixa" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+      <h2 id="modal-titulo">Mensagem enviada com sucesso!</h2>
+      <p>Obrigada pelo contato. (Este envio é uma simulação e nenhum e-mail foi enviado.)</p>
+      <button type="button" class="botao" id="modal-fechar">Fechar</button>
+    </div>
+  </div>
+
+</body>
+</html>
