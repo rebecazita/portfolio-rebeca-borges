@@ -2,7 +2,7 @@
 
 Portfólio pessoal (currículo online) desenvolvido como atividade prática da disciplina **Fundamentos da Programação Web**, do curso de Engenharia de Software da UNINTER.
 
-🔗 **Site publicado:** https://SEU-USUARIO.github.io/portfolio-rebeca-borges/
+🔗 **Site publicado:** https://github.com/rebecazita/portfolio-rebeca-borges
 
 ## Sobre o projeto
 
@@ -67,8 +67,8 @@ O site é publicado com o **GitHub Pages**, a partir da branch `main`, na pasta 
 **Rebeca Briolli Borges**
 Estudante de Engenharia de Software – UNINTER
 
-- GitHub: https://github.com/SEU-USUARIO
-- LinkedIn: https://www.linkedin.com/in/SEU-PERFIL
+- GitHub: https://github.com/rebecazita
+- LinkedIn: https://www.linkedin.com/in/rebeca-briolli-borges-93a1132b7/
 
 ## Observação
 
